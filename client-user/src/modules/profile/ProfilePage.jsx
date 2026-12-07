@@ -10,7 +10,7 @@ import { CambodiaFlag, UKFlag } from '../../components/icons/FlagIcons';
 import './styles/profile-page.css';
 
 export default function ProfilePage() {
-  const { user, logout, updateProfile } = useAuth();
+  const { user, logout, updateProfile, uploadAvatar } = useAuth();
   const { language, setLanguage } = useLanguage();
   const {
     isStandalone,
@@ -57,6 +57,7 @@ export default function ProfilePage() {
   const [selectedAvatar, setSelectedAvatar] = useState(
     user?.avatar || '/founder/Young Sengheang.jpg'
   );
+  const [selectedAvatarBlob, setSelectedAvatarBlob] = useState(null);
   const [avatarSaving, setAvatarSaving] = useState(false);
 
   const handleFileChange = (e) => {
@@ -87,6 +88,13 @@ export default function ProfilePage() {
 
         const dataUrl = canvas.toDataURL('image/jpeg', 0.88);
         setSelectedAvatar(dataUrl);
+        canvas.toBlob(
+          (blob) => {
+            setSelectedAvatarBlob(blob || file);
+          },
+          'image/jpeg',
+          0.88
+        );
       };
       img.src = event.target.result;
     };
@@ -96,10 +104,16 @@ export default function ProfilePage() {
   const handleSaveAvatar = async () => {
     setAvatarSaving(true);
     try {
-      await updateProfile({ avatar: selectedAvatar });
+      if (selectedAvatarBlob) {
+        await uploadAvatar(selectedAvatarBlob);
+      } else {
+        await updateProfile({ avatar: selectedAvatar });
+      }
+      setSelectedAvatarBlob(null);
       setActiveModal(null);
     } catch (err) {
       console.error('Failed to update avatar:', err);
+      alert(err.response?.data?.message || 'Failed to upload photo. Please try again.');
     } finally {
       setAvatarSaving(false);
     }
@@ -1042,7 +1056,10 @@ export default function ProfilePage() {
                     key={item.id}
                     type="button"
                     className={`avatar-preset-btn ${selectedAvatar === item.src ? 'is-selected' : ''}`}
-                    onClick={() => setSelectedAvatar(item.src)}
+                    onClick={() => {
+                      setSelectedAvatar(item.src);
+                      setSelectedAvatarBlob(null);
+                    }}
                     title={item.label}
                   >
                     <img src={item.src} alt={item.label} />

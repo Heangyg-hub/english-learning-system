@@ -103,37 +103,40 @@ export const AuthProvider = ({ children }) => {
     setUser(null);
   };
 
-  const updateProfile = async ({ username, avatar }) => {
-    try {
-      const res = await api.put('/auth/profile', { username, avatar });
-      const updatedUser = res?.data || res;
-      if (updatedUser) {
-        setUser((prev) => {
-          const merged = { ...prev, ...updatedUser };
-          if (localStorage.getItem('english_user_token')) {
-            localStorage.setItem('english_user_info', JSON.stringify(merged));
-          } else {
-            sessionStorage.setItem('english_user_info', JSON.stringify(merged));
-          }
-          return merged;
-        });
-        return updatedUser;
-      }
-    } catch (err) {
-      // Offline fallback
-      const merged = {
-        ...user,
-        ...(username ? { username } : {}),
-        ...(avatar !== undefined ? { avatar } : {}),
-      };
-      setUser(merged);
+  const syncUserState = (updatedUser) => {
+    setUser((prev) => {
+      const merged = { ...prev, ...updatedUser };
       if (localStorage.getItem('english_user_token')) {
         localStorage.setItem('english_user_info', JSON.stringify(merged));
       } else {
         sessionStorage.setItem('english_user_info', JSON.stringify(merged));
       }
       return merged;
+    });
+  };
+
+  const updateProfile = async ({ username, avatar }) => {
+    const res = await api.put('/auth/profile', { username, avatar });
+    const updatedUser = res?.data || res;
+    if (updatedUser) {
+      syncUserState(updatedUser);
+      return updatedUser;
     }
+    return null;
+  };
+
+  const uploadAvatar = async (fileOrBlob) => {
+    const formData = new FormData();
+    formData.append('avatar', fileOrBlob, 'avatar.jpg');
+    const res = await api.post('/auth/avatar', formData, {
+      headers: { 'Content-Type': 'multipart/form-data' },
+    });
+    const updatedUser = res?.data || res;
+    if (updatedUser) {
+      syncUserState(updatedUser);
+      return updatedUser;
+    }
+    return null;
   };
 
   return (
@@ -146,6 +149,7 @@ export const AuthProvider = ({ children }) => {
         register,
         logout,
         updateProfile,
+        uploadAvatar,
         isAuthenticated: !!token && !!user,
       }}
     >

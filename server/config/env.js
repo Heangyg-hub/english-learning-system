@@ -20,4 +20,6 @@ module.exports = {
   JWT_EXPIRES_IN: process.env.JWT_EXPIRES_IN || '7d',
   CLIENT_ADMIN_URL: process.env.CLIENT_ADMIN_URL || 'http://localhost:5174',
   CLIENT_USER_URL: process.env.CLIENT_USER_URL || 'http://localhost:5173',
+  BLOB_STORE_ID: process.env.BLOB_STORE_ID || '',
+  BLOB_READ_WRITE_TOKEN: process.env.BLOB_READ_WRITE_TOKEN || '',
 };
