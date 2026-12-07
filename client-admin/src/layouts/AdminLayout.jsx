@@ -23,12 +23,47 @@ export default function AdminLayout() {
     {
       key: '/programs',
       icon: <Icon icon="lucide:graduation-cap" width={20} />,
-      label: 'Programs & Levels',
+      label: 'Programs',
+    },
+    {
+      key: '/levels',
+      icon: <Icon icon="lucide:layers" width={20} />,
+      label: 'Levels',
+    },
+    {
+      key: '/curriculum',
+      icon: <Icon icon="lucide:book-copy" width={20} />,
+      label: 'Subjects & Sessions',
+    },
+    {
+      key: '/schedules',
+      icon: <Icon icon="lucide:calendar-days" width={20} />,
+      label: 'Class Schedule',
+    },
+    {
+      key: '/teachers',
+      icon: <Icon icon="lucide:user-check" width={20} />,
+      label: 'Teachers',
     },
     {
       key: '/dictionary',
       icon: <Icon icon="lucide:book-open" width={20} />,
       label: 'Vocabulary Dictionary',
+    },
+    {
+      key: '/grammar',
+      icon: <Icon icon="lucide:sparkles" width={20} />,
+      label: 'Grammar',
+    },
+    {
+      key: '/sentences',
+      icon: <Icon icon="lucide:message-square-quote" width={20} />,
+      label: 'Sentences',
+    },
+    {
+      key: '/measure-words',
+      icon: <Icon icon="lucide:scale" width={20} />,
+      label: 'Measure Words',
     },
     {
       key: '/users',
@@ -103,10 +138,8 @@ export default function AdminLayout() {
           theme="dark"
           mode="inline"
           selectedKeys={[location.pathname]}
-          items={menuItems.map((item) => ({
-            ...item,
-            onClick: () => navigate(item.key),
-          }))}
+          items={menuItems}
+          onClick={({ key }) => navigate(key)}
           style={{ background: 'transparent', marginTop: 12, borderRight: 0 }}
         />
       </Sider>

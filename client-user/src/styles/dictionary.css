@@ -480,13 +480,13 @@
   flex-wrap: wrap;
   gap: 0.35rem;
   min-width: 3rem;
-  max-width: 40%;
-  font-size: clamp(1.3rem, 5vw, 1.85rem);
+  max-width: 48%;
+  font-size: clamp(1.05rem, 2.2vw, 1.32rem);
   font-weight: 700;
   color: var(--primary-dark);
-  line-height: 1.15;
-  overflow-wrap: anywhere;
-  word-break: break-word;
+  line-height: 1.2;
+  overflow-wrap: break-word;
+  word-break: normal;
 }
 
 .dict-card-body {

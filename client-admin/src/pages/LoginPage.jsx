@@ -24,13 +24,13 @@ export default function LoginPage() {
   const rememberedEmail = (() => {
     const isRemember = localStorage.getItem('els_admin_remember_me');
     if (isRemember === 'false') return '';
-    return localStorage.getItem('els_admin_remember_email') || 'Sengheang@els.com';
+    return localStorage.getItem('els_admin_remember_email') || '';
   })();
 
   const rememberedPassword = (() => {
     const isRemember = localStorage.getItem('els_admin_remember_me');
     if (isRemember === 'false') return '';
-    return localStorage.getItem('els_admin_remember_password') || 'Admin@heang123$';
+    return localStorage.getItem('els_admin_remember_password') || '';
   })();
 
   const handleRememberChange = (e) => {
@@ -122,16 +122,15 @@ export default function LoginPage() {
           }}
         >
           <Form.Item
-            label="Email Address"
+            label="Email or Username"
             name="email"
             rules={[
-              { required: true, message: 'Please input your email!' },
-              { type: 'email', message: 'Please enter a valid email!' },
+              { required: true, message: 'Please input your email or username!' },
             ]}
           >
             <Input
-              prefix={<Icon icon="lucide:mail" color="#94a3b8" width={18} style={{ marginRight: 6 }} />}
-              placeholder="Sengheang@els.com"
+              prefix={<Icon icon="lucide:user" color="#94a3b8" width={18} style={{ marginRight: 6 }} />}
+              placeholder="sengheang"
               size="large"
             />
           </Form.Item>

@@ -195,6 +195,10 @@ input, select, textarea {
   position: relative !important;
 }
 
+.browse-hero.browse-hero-compact {
+  padding-top: 3.6rem !important;
+}
+
 .browse-hero .browse-back {
   position: absolute !important;
   top: 1.1rem !important;
