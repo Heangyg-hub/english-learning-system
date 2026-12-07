@@ -29,6 +29,9 @@ api.interceptors.response.use(
       localStorage.removeItem('english_user_info');
       sessionStorage.removeItem('english_user_token');
       sessionStorage.removeItem('english_user_info');
+      if (window.location.pathname !== '/login') {
+        window.location.href = '/login';
+      }
     }
     return Promise.reject(error);
   }

@@ -135,17 +135,6 @@ export default function DictionaryPage() {
             ? 'Search every word, explore phonetics, collocations, and Khmer translations'
             : 'Search grammar points, structures, phrasal verbs, and sentence patterns'}
         </p>
-
-        <div style={{ textAlign: 'center' }}>
-          <button
-            type="button"
-            className="dict-book-btn"
-            onClick={() => setActiveTab(activeTab === 'words' ? 'grammar' : 'words')}
-          >
-            <Icon icon="lucide:book-marked" width={14} />
-            <span>{activeTab === 'words' ? 'Explore Grammar & Patterns' : 'Back to Vocabulary'}</span>
-          </button>
-        </div>
       </div>
 
       {/* ── Sticky Toolbar with Toggle & Search ──────────────────────── */}

@@ -6,6 +6,8 @@ const authRoutes = require('./auth.routes');
 const userRoutes = require('./user.routes');
 const programRoutes = require('./program.routes');
 const vocabularyRoutes = require('./vocabulary.routes');
+const teacherRoutes = require('./teacher.routes');
+const studyItemRoutes = require('./studyItem.routes');
 
 const router = Router();
 
@@ -13,6 +15,8 @@ router.use('/auth', authRoutes);
 router.use('/users', userRoutes);
 router.use('/programs', programRoutes);
 router.use('/vocabulary', vocabularyRoutes);
+router.use('/teachers', teacherRoutes);
+router.use('/study-items', studyItemRoutes);
 
 // Root API status endpoint
 router.get('/', (req, res) => {

@@ -18,6 +18,7 @@ import {
 } from 'antd';
 import { Icon } from '@iconify/react';
 import { programService } from '../services/programService';
+import CurriculumDrillDrawer from '../components/CurriculumDrillDrawer';
 
 const { Title, Text } = Typography;
 
@@ -431,99 +432,13 @@ export default function ProgramsPage() {
         </Form>
       </Modal>
 
-      {/* Levels Management Drawer */}
-      <Drawer
-        title={
-          selectedProgram && (
-            <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-              <Icon icon="lucide:layers" color="#2563eb" width={22} />
-              <span>Curriculum Levels: {selectedProgram.name}</span>
-            </div>
-          )
-        }
-        width={680}
+      {/* Curriculum Drill-Down Drawer (Levels -> Subjects -> Class Dates -> Content) */}
+      <CurriculumDrillDrawer
+        program={selectedProgram}
         open={levelsDrawerOpen}
         onClose={() => setLevelsDrawerOpen(false)}
-        extra={
-          <Button
-            type="primary"
-            size="small"
-            icon={<Icon icon="lucide:plus" />}
-            onClick={() => openLevelModal()}
-            style={{ background: '#2563eb' }}
-          >
-            Add Level
-          </Button>
-        }
-      >
-        <Table
-          dataSource={levels}
-          columns={levelColumns}
-          rowKey="_id"
-          loading={loadingLevels}
-          pagination={false}
-          size="middle"
-        />
-      </Drawer>
-
-      {/* Level Create/Edit Modal */}
-      <Modal
-        title={editingLevel ? 'Edit Level' : `Add Level to ${selectedProgram?.name}`}
-        open={levelModalOpen}
-        onCancel={() => setLevelModalOpen(false)}
-        footer={null}
-        destroyOnClose
-      >
-        <Form
-          form={levelForm}
-          layout="vertical"
-          onFinish={handleLevelSubmit}
-          style={{ marginTop: 16 }}
-        >
-          <div style={{ display: 'flex', gap: 16 }}>
-            <Form.Item
-              name="code"
-              label="Level Code"
-              rules={[{ required: true, message: 'Code required!' }]}
-              style={{ width: 140 }}
-            >
-              <Input placeholder="e.g. A1, B2" />
-            </Form.Item>
-
-            <Form.Item
-              name="name"
-              label="Level Name"
-              rules={[{ required: true, message: 'Name required!' }]}
-              style={{ flex: 1 }}
-            >
-              <Input placeholder="e.g. Pre-Intermediate" />
-            </Form.Item>
-          </div>
-
-          <Form.Item name="description" label="Description">
-            <Input.TextArea rows={2} placeholder="Focus of this level..." />
-          </Form.Item>
-
-          <div style={{ display: 'flex', gap: 16 }}>
-            <Form.Item name="order" label="Sort Order" style={{ flex: 1 }}>
-              <InputNumber min={0} style={{ width: '100%' }} />
-            </Form.Item>
-
-            <Form.Item name="isActive" label="Status" valuePropName="checked" style={{ flex: 1 }}>
-              <Switch checkedChildren="Active" unCheckedChildren="Draft" />
-            </Form.Item>
-          </div>
-
-          <div style={{ textAlign: 'right', marginTop: 16 }}>
-            <Space>
-              <Button onClick={() => setLevelModalOpen(false)}>Cancel</Button>
-              <Button type="primary" htmlType="submit" loading={submittingLevel} style={{ background: '#2563eb' }}>
-                Save Level
-              </Button>
-            </Space>
-          </div>
-        </Form>
-      </Modal>
+        onChanged={fetchPrograms}
+      />
     </div>
   );
 }

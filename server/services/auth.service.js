@@ -34,10 +34,18 @@ class AuthService {
   }
 
   async login({ email, password }) {
-    const normalizedEmail = (email || '').toLowerCase().trim();
-    const user = await User.findOne({ email: normalizedEmail }).select('+password');
+    const rawIdentifier = (email || '').trim();
+    const normalizedIdentifier = rawIdentifier.toLowerCase();
+    const escapedIdentifier = rawIdentifier.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+    const user = await User.findOne({
+      $or: [
+        { email: normalizedIdentifier },
+        { username: { $regex: new RegExp(`^${escapedIdentifier}$`, 'i') } },
+      ],
+    }).select('+password');
     if (!user) {
-      throw new ApiError(401, 'Invalid email or password.');
+      throw new ApiError(401, 'Invalid email/username or password.');
     }
 
     if (!user.isActive) {

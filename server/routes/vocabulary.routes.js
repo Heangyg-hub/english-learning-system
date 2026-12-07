@@ -14,11 +14,11 @@ const { authorize } = require('../middleware/role.middleware');
 const router = Router();
 
 // Stats (place before :id to prevent collision)
-router.get('/stats', vocabularyController.getVocabularyStats);
+router.get('/stats', protect, vocabularyController.getVocabularyStats);
 
-// Public / Learner endpoints
-router.get('/', getVocabularyQueryValidation, validate, vocabularyController.getAllVocabulary);
-router.get('/:id', mongoIdParam, validate, vocabularyController.getVocabularyById);
+// Authenticated Learner endpoints
+router.get('/', protect, getVocabularyQueryValidation, validate, vocabularyController.getAllVocabulary);
+router.get('/:id', protect, mongoIdParam, validate, vocabularyController.getVocabularyById);
 
 // Admin-only CRUD
 router.post(

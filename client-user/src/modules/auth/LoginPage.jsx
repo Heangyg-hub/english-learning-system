@@ -13,13 +13,13 @@ export default function LoginPage() {
   const [email, setEmail] = useState(() => {
     const savedRemember = localStorage.getItem('els_remember_me');
     if (savedRemember === 'false') return '';
-    return localStorage.getItem('els_remember_email') || 'Sengheang@els.com';
+    return localStorage.getItem('els_remember_email') || '';
   });
 
   const [password, setPassword] = useState(() => {
     const savedRemember = localStorage.getItem('els_remember_me');
     if (savedRemember === 'false') return '';
-    return localStorage.getItem('els_remember_password') || 'Admin@heang123$';
+    return localStorage.getItem('els_remember_password') || '';
   });
 
   const [showPassword, setShowPassword] = useState(false);
@@ -120,25 +120,25 @@ export default function LoginPage() {
 
         {/* Login Form */}
         <form onSubmit={handleSubmit} noValidate>
-          {/* Email Address */}
+          {/* Email or Username */}
           <div className="auth-form-group">
             <label htmlFor="email" className="auth-form-label">
               <span style={{ color: '#ef4444', marginRight: 4 }}>*</span>
-              Email Address
+              Email or Username
             </label>
             <div className="auth-input-wrap">
               <span className="auth-input-prefix">
-                <Icon icon="lucide:mail" width={18} />
+                <Icon icon="lucide:user" width={18} />
               </span>
               <input
                 id="email"
-                type="email"
-                autoComplete="email"
+                type="text"
+                autoComplete="username"
                 required
                 className="auth-form-input"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                placeholder="Sengheang@els.com"
+                placeholder="sengheang"
               />
             </div>
           </div>

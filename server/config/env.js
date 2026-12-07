@@ -6,8 +6,8 @@ require('dotenv').config({ path: path.resolve(__dirname, '../.env') });
 const NODE_ENV = process.env.NODE_ENV || 'development';
 const isProduction = NODE_ENV === 'production';
 
-// Production defaults to 'production', local/dev defaults to 'development'
-const defaultDbName = isProduction ? 'production' : 'development';
+// Production defaults to 'english_prod', local/dev defaults to 'english_dev'
+const defaultDbName = isProduction ? 'english_prod' : 'english_dev';
 const DB_NAME = process.env.DB_NAME || defaultDbName;
 
 module.exports = {

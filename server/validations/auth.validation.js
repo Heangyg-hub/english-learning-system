@@ -24,9 +24,7 @@ const registerValidation = [
 const loginValidation = [
   body('email')
     .trim()
-    .notEmpty().withMessage('Email is required')
-    .isEmail().withMessage('Please enter a valid email address')
-    .normalizeEmail(),
+    .notEmpty().withMessage('Email or username is required'),
 
   body('password')
     .trim()

@@ -22,11 +22,6 @@ export const AuthProvider = ({ children }) => {
   useEffect(() => {
     const fetchMe = async () => {
       if (token) {
-        if (token === 'demo-jwt-student-token') {
-          setLoading(false);
-          return;
-        }
-
         try {
           const res = await api.get('/auth/me');
           const userData = res?.data || res;
@@ -77,41 +72,6 @@ export const AuthProvider = ({ children }) => {
       setUser(receivedUser);
       return receivedUser;
     } catch (err) {
-      const isNetworkError =
-        err.code === 'ERR_NETWORK' ||
-        !err.response ||
-        err.message?.includes('Network Error');
-
-      // Offline / network fallback for test credentials so dev preview remains responsive
-      if (
-        isNetworkError &&
-        (normalizedEmail === 'sengheang@els.com' ||
-          normalizedEmail === 'user@english.com' ||
-          normalizedEmail === 'student@els.com')
-      ) {
-        const demoUser = {
-          _id: 'demo-student-id-01',
-          username: normalizedEmail.includes('sengheang') ? 'Sengheang' : 'Student Learner',
-          email: normalizedEmail,
-          role: 'user',
-          avatar: '/founder/Young Sengheang.jpg',
-        };
-        const demoToken = 'demo-jwt-student-token';
-
-        if (remember) {
-          localStorage.setItem('english_user_token', demoToken);
-          localStorage.setItem('english_user_info', JSON.stringify(demoUser));
-          localStorage.setItem('els_remember_email', normalizedEmail);
-        } else {
-          sessionStorage.setItem('english_user_token', demoToken);
-          sessionStorage.setItem('english_user_info', JSON.stringify(demoUser));
-        }
-
-        setToken(demoToken);
-        setUser(demoUser);
-        return demoUser;
-      }
-
       throw err;
     }
   };
